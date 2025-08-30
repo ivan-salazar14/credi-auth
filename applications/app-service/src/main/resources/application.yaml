@@ -1,24 +1,34 @@
+---
 server:
   port: 8080
+
 spring:
   application:
-    name: "cleanArchitecture"
+    name: "crediauth"
+  webflux:
+    base-path: /
   devtools:
-    add-properties: false
-  h2:
-    console:
-      enabled: true
-      path: "/h2"
+    livereload:
+      enabled: false
   profiles:
-    include: null
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "health,prometheus"
-  endpoint:
-    health:
-      probes:
-        enabled: true
+    active: "local"
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/crediya
+    username: postgres
+    driver: org.postgresql.r2dbc.PostgresqlR2dbcDriver
+    host: localhost
+    port: 5432
+    database: crediya
+    password: postgres
+logging:
+  level:
+    co.com.crediauth: DEBUG
+    org.springframework.web: DEBUG
 cors:
-  allowed-origins: "http://localhost:4200,http://localhost:8080"
+  allowed-origins: "http://localhost:4200,http://localhost:3000"
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true

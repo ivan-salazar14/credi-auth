@@ -1,6 +1,7 @@
 package co.com.crediauth.r2dbc.helper;
 
 import org.reactivecommons.utils.ObjectMapper;
+import org.reactivecommons.utils.ObjectMapperImp;
 import org.springframework.data.domain.Example;
 import org.springframework.data.repository.query.ReactiveQueryByExampleExecutor;
 import org.springframework.data.repository.reactive.ReactiveCrudRepository;
@@ -19,12 +20,13 @@ public abstract class ReactiveAdapterOperations<E, D, I, R extends ReactiveCrudR
     @SuppressWarnings("unchecked")
     protected ReactiveAdapterOperations(R repository, ObjectMapper mapper, Function<D, E> toEntityFn) {
         this.repository = repository;
-        this.mapper = mapper;
+        this.mapper = mapper != null ? mapper : new ObjectMapperImp();
         ParameterizedType genericSuperclass = (ParameterizedType) this.getClass().getGenericSuperclass();
         this.dataClass = (Class<D>) genericSuperclass.getActualTypeArguments()[1];
         this.toEntityFn = toEntityFn;
     }
 
+    @SuppressWarnings("unchecked")
     protected D toData(E entity) {
         return mapper.map(entity, dataClass);
     }

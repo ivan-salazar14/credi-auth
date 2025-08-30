@@ -1,45 +1,34 @@
 package co.com.crediauth.model.user;
-import lombok.Builder;
-import java.math.BigInteger;
-import java.util.Date;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.validation.constraints.Min;
-import javax.validation.constraints.Max;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Past;
-import javax.validation.constraints.Pattern;
-import javax.validation.constraints.Size;
-import javax.validation.constraints.Email;
+import java.math.BigInteger;
+import java.util.Date;
 
+/**
+ * Domain entity representing a User in the system.
+ * This is the core domain model that contains the business logic and state.
+ */
 @Getter
 @Setter
-//@NoArgsConstructor
-@AllArgsConstructor
 @Builder(toBuilder = true)
+@AllArgsConstructor
 public class User {
     private BigInteger id;
-    @NotBlank(message = "Name is required")
-    @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
     private String name;
-    @NotBlank(message = "Email is required")
-    @Email(message = "Email should be valid")
-    private String email;   
-    @NotNull(message = "Date of birth is required")
-    @Past(message = "Date of birth must be in the past")
+    private String email;
+    private String password;  // Should be properly hashed
     private Date datebirth;
-    @NotBlank(message = "Phone is required")
-    @Pattern(regexp = "^\\+?[0-9]{10,15}$", message = "Phone number must be between 10 and 15 digits")
     private String phone;
-    @NotBlank(message = "Address is required")
     private String address;
-    @NotNull(message = "Salary base is required")
-    @Min(value = 0, message = "Base salary must be at least 0")
-    @Max(value = 15000000, message = "Base salary must not exceed 15,000,000")
-    private Long salary_base;  
+    private Double salaryBase;
 
+    // Business methods can be added here
+    public boolean isEligibleForLoan() {
+        // Example business logic
+        return salaryBase != null && salaryBase > 1000000;
+    }
 }

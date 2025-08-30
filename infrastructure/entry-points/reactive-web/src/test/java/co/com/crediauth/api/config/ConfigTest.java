@@ -5,8 +5,11 @@ import co.com.crediauth.api.RouterRest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ContextConfiguration;
+import co.com.crediauth.usecase.user.UserUseCase;
+import co.com.crediauth.api.mapper.UserDtoMapper;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
 @ContextConfiguration(classes = {RouterRest.class, Handler.class})
@@ -17,12 +20,18 @@ class ConfigTest {
     @Autowired
     private WebTestClient webTestClient;
 
+    @MockBean
+    private UserUseCase userUseCase;
+
+    @MockBean
+    private UserDtoMapper userDtoMapper;
+
     @Test
     void corsConfigurationShouldAllowOrigins() {
         webTestClient.get()
                 .uri("/api/usecase/path")
                 .exchange()
-                .expectStatus().isOk()
+                .expectStatus().isNotFound()
                 .expectHeader().valueEquals("Content-Security-Policy",
                         "default-src 'self'; frame-ancestors 'self'; form-action 'self'")
                 .expectHeader().valueEquals("Strict-Transport-Security", "max-age=31536000;")

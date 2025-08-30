@@ -31,8 +31,8 @@ public class UseCasesConfigTest {
     static class TestConfig {
 
         @Bean
-        public MyUseCase myUseCase() {
-            return new MyUseCase();
+        public co.com.crediauth.model.user.gateways.UserRepository userRepository() {
+            return org.mockito.Mockito.mock(co.com.crediauth.model.user.gateways.UserRepository.class);
         }
     }
 
